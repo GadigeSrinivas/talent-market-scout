@@ -42,7 +42,7 @@ class BatchInput(TypedDict):
 
 
 def get_llm():
-    return init_chat_model(os.getenv("LLM_MODEL", "google_genai:gemini-2.5-flash"), temperature=0)
+    return init_chat_model(os.getenv("LLM_MODEL", "google_genai:gemini-3.5-flash-lite"), temperature=0)
 
 
 def structured(schema):
@@ -300,17 +300,21 @@ def write_brief(state):
         "disclosed_pay.n, a skill's postings). If data is thin, say so plainly. If disclosed_pay is null, say "
         "pay is mostly undisclosed (mention adzuna_estimated_pay only as an estimate).\n"
         f"Salary figures are in {s['currency']} {s['salary_period']}.\n"
+        "IMPORTANT: posting counts come from a capped sample (at most 3 searches of 50 postings each), "
+        "not the total market size. Never call market volume 'low' or 'high' from the count alone; "
+        "describe it as the sample analysed, and base the hiring outlook mainly on employer diversity, "
+        "pay disclosure and recency.\n"
         "Produce: summary (2-3 sentences); 4-6 insights (demand, employers, recency, pay, pay disclosure, "
         "skills); recommendations (suggested job title, salary band from disclosed p25-p75 or "
         "'insufficient pay data', 5-8 top skills to lead the job description with); hiring_outlook "
-        "(Favourable / Competitive / Hard to fill) with a one-line reason based on volume, employer count "
-        "and pay disclosure.\n\n"
+        "(Favourable / Competitive / Hard to fill) with a one-line reason based on employer diversity, "
+        "pay disclosure and recency.\n\n"
         f"Role: {state.get('role')}\nLocation: {state.get('location')}\nDetails: {state.get('details')}\n"
         f"Search plan used: {state.get('search_plan')}\nSTATS: {json.dumps(s)}"
     )
     brief = structured(Brief).invoke(prompt).model_dump()
     for ins in brief["insights"]:  # code, not the LLM, owns counts and confidence tags
-        ins["postings_count"] = max(0, min(ins["postings_count"], s["postings_analysed"]))
+        ins["postings_count"] = max(0, min(ins["postings_count"], s["relevant_postings"]))
         ins["confidence"] = confidence_for(ins["postings_count"])
     brief["run_notes"] = {
         "questions_asked": state.get("questions", []) if state.get("answers") else [],

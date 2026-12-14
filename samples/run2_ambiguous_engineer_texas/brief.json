@@ -1,0 +1,70 @@
+{
+  "summary": "An analysis of 49 relevant software engineer postings in Texas reveals a moderately diverse employer base with strong recent hiring activity. Pay is mostly undisclosed, with only 14 percent of listings providing salary figures. Top technical demands center around C++, Linux, and C.",
+  "insights": [
+    {
+      "finding": "Out of the 49 postings analysed, 55 percent were posted in the last 7 days with a median age of 6 days.",
+      "confidence": "Medium",
+      "postings_count": 49
+    },
+    {
+      "finding": "Hiring activity is distributed across 24 distinct employers, led by Housecall Pro with 6 postings.",
+      "confidence": "Medium",
+      "postings_count": 24
+    },
+    {
+      "finding": "Pay is mostly undisclosed, with only 7 out of 49 postings containing explicit salary details.",
+      "confidence": "Low",
+      "postings_count": 7
+    },
+    {
+      "finding": "Adzuna estimated pay provides a median of 129621 USD across 42 postings where direct figures are absent.",
+      "confidence": "Medium",
+      "postings_count": 42
+    },
+    {
+      "finding": "C++ is the most requested skill, appearing in 8 postings.",
+      "confidence": "Low",
+      "postings_count": 8
+    },
+    {
+      "finding": "Linux is the second most frequent skill, featured in 6 postings.",
+      "confidence": "Low",
+      "postings_count": 6
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": "147500 - 230000 USD",
+    "top_skills": [
+      "C++",
+      "Linux",
+      "C",
+      "Java",
+      "Python",
+      "Agile",
+      "Spring Boot",
+      "AWS"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "While recent posting recency is strong, low pay disclosure and moderate employer concentration make talent acquisition competitive.",
+  "run_notes": {
+    "questions_asked": [
+      "What specific type of engineer are you looking for, such as Software Engineer, Mechanical Engineer, or Civil Engineer?",
+      "Could you specify a particular city or metro area in Texas, such as Austin, Dallas, or Houston?"
+    ],
+    "answers_given": [
+      "Software engineer",
+      "Whole state of Texas"
+    ],
+    "postings_fetched": 49,
+    "postings_analysed": 49,
+    "relevant_postings": 49,
+    "assumptions": [
+      "Fetch attempt 1: 49 unique postings so far.",
+      "Analysing 49 postings in 1 parallel batch(es).",
+      "Confidence thresholds: High >=50 postings, Medium 15-49, Low <15.",
+      "Pay stats use only postings with employer-disclosed salary; Adzuna-estimated salaries are excluded."
+    ]
+  }
+}
