@@ -1,0 +1,9 @@
+langgraph
+langchain
+langchain-core
+langchain-anthropic
+langchain-google-genai
+httpx
+tenacity
+pydantic
+python-dotenv
